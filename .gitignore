@@ -1,0 +1,9 @@
+源码/node_modules/
+源码/dist/
+*.zip
+.DS_Store
+*.tmp
+playwright-report/
+test-results/
+.playwright/
+
