@@ -7,7 +7,7 @@
 3. 腾讯云 EdgeOne Pages/Makers 使用同一仓库创建第二份发布，用于国内网络环境验证。
 4. 阿里云 DNS 只把主机名 `bloom.liuyibin.fun` 指向 Cloudflare Pages。EdgeOne 保留平台分配的二级预览域名，避免一条 CNAME 同时指向两个服务商。
 
-当前 Cloudflare Pages 预览地址为 [sakura-station-digital-twin.pages.dev](https://sakura-station-digital-twin.pages.dev)。该地址已返回 HTTP 200，并已验证新提交的语言菜单向下展开样式。
+当前 Cloudflare Pages 生产地址为 [sakura-station-digital-twin.pages.dev](https://sakura-station-digital-twin.pages.dev)，自定义访问地址为 [bloom.liuyibin.fun](https://bloom.liuyibin.fun)。两个地址均已返回 HTTP 200。生产环境当前部署提交为 `708aee7`，已验证三语菜单从按钮下方展开。
 
 ## 构建参数
 
@@ -30,14 +30,14 @@ git push origin main
 
 ## 域名绑定
 
-在 Cloudflare Pages 的 Custom domains 添加 `bloom.liuyibin.fun`，记录页面给出的 Pages 目标后，在阿里云 DNS 为 `bloom` 添加 CNAME。DNS 生效后在 Cloudflare 完成证书签发和 HTTPS 检查。EdgeOne 的自定义域名若要单独绑定，应使用另一个主机名，例如 `edge.bloom.liuyibin.fun`，不能与 Cloudflare 共用同一条 CNAME。
+在 Cloudflare Pages 的 Custom domains 添加 `bloom.liuyibin.fun`，记录页面给出的 Pages 目标后，在阿里云 DNS 为 `bloom` 添加 CNAME。当前阿里云记录为 `bloom CNAME sakura-station-digital-twin.pages.dev`，TTL 600 秒，Cloudflare 已检测到记录并开始证书与域名激活检查。EdgeOne 的自定义域名若要单独绑定，应使用另一个主机名，例如 `edge.bloom.liuyibin.fun`，不能与 Cloudflare 共用同一条 CNAME。
 
-阿里云域名控制台截图中可用的域名包括 `yibinai.cn`、`liuyibin.online`、`liuyibin.icu`、`liuyibin.shop` 和 `liuyibin.fun`。本方案预选 `bloom.liuyibin.fun`，待在阿里云 DNS 中新增 CNAME 后即可启用。当前已完成 Pages 预览发布，尚未写入这条 DNS 记录。
+阿里云域名控制台截图中可用的域名包括 `yibinai.cn`、`liuyibin.online`、`liuyibin.icu`、`liuyibin.shop` 和 `liuyibin.fun`。本方案使用 `bloom.liuyibin.fun`，DNS 记录已写入并可解析。
 
 ## 验证
 
 - 访问 GitHub 仓库，确认 `main` 的最新提交和公开可见性。
 - 访问 Cloudflare 主域名，确认首页、三语切换、Three.js 场景和静态资源加载。
-- 访问 EdgeOne 预览域名，确认同一构建可以打开。
+- 访问 EdgeOne 预览域名，确认同一构建可以打开。当前 EdgeOne 控制台检测为未登录，尚未创建 EdgeOne 项目或预览域名。
 - 在桌面端和移动端检查拖拽、缩放、海报 1.5 秒轮播、落花、车票信封和 BGM 控件。
 
