@@ -416,7 +416,7 @@ body[data-light="night"] .atmosphere::before { opacity:.12; }
   .poem { width: clamp(300px, 18vw, 330px); }
 }
 
-/* Single CJK language control. The menu opens upward to stay within the scene toolbar. */
+/* Single CJK language control. The menu opens below the trigger for a stable downward expansion. */
 .locale-switcher{position:relative;display:flex;align-items:center;z-index:40}
 .locale-trigger{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(145,95,106,.36);background:rgba(250,246,241,.42);color:#745663;border-radius:999px;padding:7px 10px;font:11px/1.1 "Microsoft YaHei",sans-serif;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,border-color .2s,transform .2s}
 .locale-trigger:hover,.locale-trigger[aria-expanded="true"]{background:rgba(246,228,231,.82);border-color:#a87884;transform:translateY(-1px)}
